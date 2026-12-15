@@ -725,6 +725,7 @@ const stored = {
     'shuffleMapOption': false,
     'solarPhaseOption': false,
     'soloTR': false,
+    'soloUnlimitedGenerations': false,
     'startingCeos': 3,
     'startingCorporations': 2,
     'startingPreludes': 4,

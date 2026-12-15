@@ -213,6 +213,11 @@
               <label for="soloTR-checkbox">
                 <span v-i18n>63 TR solo mode</span>&nbsp;<a :href="wikiUrls.trSoloMode" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
               </label>
+
+              <input type="checkbox" v-model="soloUnlimitedGenerations" id="soloUnlimitedGenerations-checkbox">
+              <label for="soloUnlimitedGenerations-checkbox">
+                <span v-i18n>Unlimited generations solo mode</span>
+              </label>
             </template>
 
             <!-- <input type="checkbox" v-model="beginnerOption" id="beginnerOption-checkbox">
@@ -730,6 +735,7 @@ export default defineComponent({
         removeNegativeGlobalEventsOption: this.removeNegativeGlobalEventsOption,
         startingCorporations: this.startingCorporations,
         soloTR: this.soloTR,
+        soloUnlimitedGenerations: this.soloUnlimitedGenerations,
         clonedGamedId: this.seededGame ? this.clonedGameId : undefined,
         initialDraft: this.initialDraft,
         preludeDraftVariant: this.preludeDraftVariant ?? false,

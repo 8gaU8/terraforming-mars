@@ -633,6 +633,10 @@ export class Game implements IGame, Logger {
       }
     }
 
+    if (this.gameOptions.soloUnlimitedGenerations) {
+      return true;
+    }
+
     // This last conditional doesn't make much sense to me. It's only ever really used
     // on the client at components/GameEnd.ts. Which is probably why it doesn't make
     // obvious sense why when this generation is earlier than the last generation
@@ -775,6 +779,9 @@ export class Game implements IGame, Logger {
 
   public gameIsOver(): boolean {
     if (this.isSoloMode()) {
+      if (this.gameOptions.soloUnlimitedGenerations) {
+        return this.isSoloModeWin();
+      }
       // Solo games continue until the designated generation end even if Mars is already terraformed
       return this.generation === this.lastSoloGeneration();
     }

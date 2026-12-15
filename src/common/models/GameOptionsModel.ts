@@ -29,6 +29,7 @@ export type GameOptionsModel = {
   shuffleMapOption: boolean,
   solarPhaseOption: boolean,
   soloTR: boolean,
+  soloUnlimitedGenerations: boolean,
   randomMA: RandomMAOptionType,
   requiresMoonTrackCompletion: boolean,
   requiresVenusTrackCompletion: boolean,

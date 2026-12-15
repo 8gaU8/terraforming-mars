@@ -60,6 +60,7 @@ function newGameConfigForTest(): NewGameConfig {
     randomMA: RandomMAOptionType.NONE,
     includeFanMA: false,
     soloTR: false,
+    soloUnlimitedGenerations: false,
     customCorporationsList: [],
     bannedCards: [],
     includedCards: [],

@@ -463,6 +463,7 @@ export class Server {
       shuffleMapOption: options.shuffleMapOption,
       solarPhaseOption: options.solarPhaseOption,
       soloTR: options.soloTR,
+      soloUnlimitedGenerations: options.soloUnlimitedGenerations,
       randomMA: options.randomMA,
       requiresMoonTrackCompletion: options.requiresMoonTrackCompletion,
       requiresVenusTrackCompletion: options.requiresVenusTrackCompletion,

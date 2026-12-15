@@ -62,6 +62,7 @@ export function fakeGameOptionsModel(overrides?: RecursivePartial<GameOptionsMod
     shuffleMapOption: false,
     solarPhaseOption: false,
     soloTR: false,
+    soloUnlimitedGenerations: false,
     randomMA: RandomMAOptionType.NONE,
     requiresMoonTrackCompletion: false,
     requiresVenusTrackCompletion: false,

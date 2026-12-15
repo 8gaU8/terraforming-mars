@@ -65,7 +65,8 @@
 
       <li v-if="playerNumber === 1">
         <div class="setup-item" v-i18n>Solo:</div>
-        <div class="game-config generic" v-i18n>{{ lastSoloGeneration }} Gens</div>
+        <div v-if="gameOptions.soloUnlimitedGenerations" class="game-config generic" v-i18n>Unlimited Gens</div>
+        <div v-else class="game-config generic" v-i18n>{{ lastSoloGeneration }} Gens</div>
         <div v-if="gameOptions.soloTR" class="game-config generic" v-i18n>63 TR</div>
         <div v-else class="game-config generic" v-i18n>TR all</div>
       </li>

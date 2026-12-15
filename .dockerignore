@@ -10,3 +10,9 @@ tests
 .env.sample
 .eslintrc.js
 docker-compose.yml
+node_modules
+build
+db
+src/genfiles
+assets/locales
+.env

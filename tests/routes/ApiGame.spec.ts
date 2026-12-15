@@ -96,6 +96,7 @@ describe('ApiGame', () => {
           'shuffleMapOption': false,
           'solarPhaseOption': false,
           'soloTR': false,
+          'soloUnlimitedGenerations': false,
           'twoCorpsVariant': false,
           'undoOption': false,
 

@@ -153,6 +153,7 @@ function toGameOptions(config: NewGameConfig, boardName: BoardName): GameOptions
     shuffleMapOption: config.shuffleMapOption,
     solarPhaseOption: config.solarPhaseOption,
     soloTR: config.soloTR,
+    soloUnlimitedGenerations: config.soloUnlimitedGenerations,
     startingCeos: config.startingCeos,
     startingCorporations: config.startingCorporations,
     startingPreludes: config.startingPreludes,

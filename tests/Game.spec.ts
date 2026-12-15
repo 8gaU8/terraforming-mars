@@ -417,6 +417,72 @@ describe('Game', () => {
     expect(game.phase).to.eq(Phase.END);
   });
 
+  it('Unlimited generations solo game continues past the last generation', () => {
+    const player = TestPlayer.BLUE.newPlayer();
+    const game = Game.newInstance('game-solo2', [player], player.id, 'spectatorid', {soloUnlimitedGenerations: true});
+    cast(player.popWaitingFor(), SelectInitialCards);
+
+    game.generation = 20;
+    player.plants = 0;
+
+    forceGenerationEnd(game);
+
+    expect(game.phase).to.eq(Phase.RESEARCH);
+    expect(game.generation).to.eq(21);
+  });
+
+  it('Unlimited generations solo game ends once Mars is terraformed', () => {
+    const player = TestPlayer.BLUE.newPlayer();
+    const game = Game.newInstance('game-solo2', [player], player.id, 'spectatorid', {soloUnlimitedGenerations: true});
+    cast(player.popWaitingFor(), SelectInitialCards);
+
+    game.generation = 20;
+    setTemperature(game, constants.MAX_TEMPERATURE);
+    setOxygenLevel(game, constants.MAX_OXYGEN_LEVEL);
+    maxOutOceans(player);
+    player.plants = 0;
+
+    forceGenerationEnd(game);
+
+    expect(game.phase).to.eq(Phase.END);
+    expect(game.isSoloModeWin()).is.true;
+  });
+
+  it('Unlimited generations solo game ends before the last generation once Mars is terraformed', () => {
+    const player = TestPlayer.BLUE.newPlayer();
+    const game = Game.newInstance('game-solo2', [player], player.id, 'spectatorid', {soloUnlimitedGenerations: true});
+    cast(player.popWaitingFor(), SelectInitialCards);
+
+    game.generation = 5;
+    setTemperature(game, constants.MAX_TEMPERATURE);
+    setOxygenLevel(game, constants.MAX_OXYGEN_LEVEL);
+    maxOutOceans(player);
+    player.plants = 0;
+
+    forceGenerationEnd(game);
+
+    expect(game.phase).to.eq(Phase.END);
+  });
+
+  it('Unlimited generations solo game in TR 63 mode ends once TR reaches 63', () => {
+    const player = TestPlayer.BLUE.newPlayer();
+    const game = Game.newInstance('game-solo2', [player], player.id, 'spectatorid', {soloTR: true, soloUnlimitedGenerations: true});
+    cast(player.popWaitingFor(), SelectInitialCards);
+
+    game.generation = 20;
+    player.setTerraformRating(62);
+    player.plants = 0;
+
+    forceGenerationEnd(game);
+    expect(game.phase).to.eq(Phase.RESEARCH);
+    player.popWaitingFor();
+
+    player.setTerraformRating(63);
+    forceGenerationEnd(game);
+    expect(game.phase).to.eq(Phase.END);
+    expect(game.isSoloModeWin()).is.true;
+  });
+
   it('Should not give TR or raise oxygen for final greenery placements', () => {
     const player = TestPlayer.BLUE.newPlayer();
     const otherPlayer = TestPlayer.RED.newPlayer();

@@ -42,6 +42,8 @@ export type GameOptions = {
   modularMA: boolean;
   /** Solo victory by getting TR 63 by game end */
   soloTR: boolean;
+  /** True when a solo game has no generation limit and ends once the solo victory condition is met. */
+  soloUnlimitedGenerations: boolean;
   /** A 1 player game played against MarsBot */
   automa: boolean;
   customCorporationsList: ReadonlyArray<CardName>;
@@ -101,6 +103,7 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   shuffleMapOption: false,
   solarPhaseOption: false,
   soloTR: false,
+  soloUnlimitedGenerations: false,
   startingCeos: constants.CEO_CARDS_DEALT_PER_PLAYER,
   startingCorporations: constants.CORPORATION_CARDS_DEALT_PER_PLAYER,
   startingPreludes: constants.PRELUDE_CARDS_DEALT_PER_PLAYER,
