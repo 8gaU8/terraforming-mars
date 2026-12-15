@@ -56,6 +56,8 @@ Check out our [Heroku setup wiki page](https://github.com/bafolts/terraforming-m
 as they're the clearest instructions.)
 
 ## ⬤ I want to run a copy of the server on Docker
+On a Mac with Docker Desktop, run `./scripts/play-local.sh`. See [LOCAL_PLAY.md](LOCAL_PLAY.md) (Japanese).
+
 Check out our [Docker setup wiki page](https://github.com/bafolts/terraforming-mars/wiki/Docker-Setup)
 
 (Warning, this is not aggressively supported, though some people are on the Discord.)

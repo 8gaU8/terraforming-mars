@@ -65,6 +65,7 @@ export type NewGameConfig = {
   randomMA: RandomMAOptionType;
   includeFanMA: boolean,
   soloTR: boolean; // Solo victory by getting TR 63 by game end
+  soloUnlimitedGenerations: boolean; // Solo game has no generation limit
   customCorporationsList: ReadonlyArray<CardName>;
   bannedCards: ReadonlyArray<CardName>;
   includedCards: ReadonlyArray<CardName>;

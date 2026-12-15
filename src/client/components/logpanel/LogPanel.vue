@@ -157,7 +157,11 @@ export default defineComponent({
       return this.viewModel.game.generation;
     },
     lastSoloGeneration(): number | undefined {
-      return this.viewModel.players.length === 1 ? this.viewModel.game.lastSoloGeneration : undefined;
+      const game = this.viewModel.game;
+      if (this.viewModel.players.length !== 1 || game.gameOptions.soloUnlimitedGenerations) {
+        return undefined;
+      }
+      return game.lastSoloGeneration;
     },
     titleClasses(): string {
       const classes = ['log-title'];

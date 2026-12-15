@@ -57,6 +57,7 @@ export type CreateGameModel = {
   shuffleMapOption: boolean;
   solarPhaseOption: boolean;
   soloTR: boolean;
+  soloUnlimitedGenerations: boolean;
   startingCeos: number;
   startingCorporations: number;
   startingPreludes: number;

@@ -62,6 +62,7 @@ function newGameConfig(overrides: Partial<NewGameConfig> = {}): NewGameConfig {
     randomMA: RandomMAOptionType.NONE,
     includeFanMA: false,
     soloTR: false,
+    soloUnlimitedGenerations: false,
     customCorporationsList: [],
     bannedCards: [],
     includedCards: [],

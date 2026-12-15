@@ -49,6 +49,7 @@ export function defaultCreateGameModel(): CreateGameModel {
     goals: {type: 'board', random: {pool: 'maps', randomness: 'limited'}, selected: {milestones: [], awards: []}},
     startingCorporations: 2,
     soloTR: false,
+    soloUnlimitedGenerations: false,
     clonedGameId: undefined,
     allOfficialExpansions: false,
     requiresVenusTrackCompletion: false,
