@@ -169,6 +169,9 @@ export class Game implements IGame, Logger {
   public underworldData: UnderworldData = UnderworldExpansion.initializeGameWithoutUnderworld();
   public inTurmoil: boolean = false;
 
+  /** True when the player of an unlimited-generations solo game chose to end the game after this generation. */
+  public soloEndRequested: boolean = false;
+
   // Card-specific data
   // Mons Insurance promo corp
   public monsInsuranceOwner: IPlayer | undefined; // Not serialized
@@ -512,6 +515,7 @@ export class Game implements IGame, Logger {
       preludeDeck: this.preludeDeck.serialize(),
       projectDeck: this.projectDeck.serialize(),
       researchedPlayers: Array.from(this.researchedPlayers),
+      soloEndRequested: this.soloEndRequested,
       someoneHasRemovedOtherPlayersPlants: this.someoneHasRemovedOtherPlayersPlants,
       spectatorId: this.spectatorId,
       syndicatePirateRaider: this.syndicatePirateRaider,
@@ -780,7 +784,7 @@ export class Game implements IGame, Logger {
   public gameIsOver(): boolean {
     if (this.isSoloMode()) {
       if (this.gameOptions.soloUnlimitedGenerations) {
-        return this.isSoloModeWin();
+        return this.soloEndRequested;
       }
       // Solo games continue until the designated generation end even if Mars is already terraformed
       return this.generation === this.lastSoloGeneration();
@@ -1831,6 +1835,7 @@ export class Game implements IGame, Logger {
     game.activePlayer = game.getPlayerById(d.activePlayer);
     game.draftRound = d.draftRound;
     game.initialDraftIteration = d.initialDraftIteration;
+    game.soloEndRequested = d.soloEndRequested ?? false;
     game.someoneHasRemovedOtherPlayersPlants = d.someoneHasRemovedOtherPlayersPlants;
     game.syndicatePirateRaider = d.syndicatePirateRaider;
     game.gagarinBase = d.gagarinBase;

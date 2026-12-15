@@ -108,6 +108,8 @@ export interface IGame extends Logger {
 
   /* An optimization to see if anyone owns Mons Insurance */
   monsInsuranceOwner: IPlayer | undefined; // Not serialized
+  /** True when the player of an unlimited-generations solo game chose to end the game after this generation. */
+  soloEndRequested: boolean;
   /* For the promo Crash Site. */
   someoneHasRemovedOtherPlayersPlants: boolean;
   // Syndicate Pirate Raids

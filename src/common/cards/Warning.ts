@@ -1,5 +1,6 @@
 export type Warning =
  'pass' |
+ 'soloEndGame' |
  'undoBestEffort' |
  'maxtemp' |
  'maxoxygen' |
