@@ -1183,6 +1183,24 @@ export class Player implements IPlayer {
     this.game.log('${0} passed', (b) => b.player(this));
   }
 
+  /* Adds the option to end an unlimited-generations solo game to `orOptions`. */
+  private maybePushEndSoloGameOption(orOptions: OrOptions): void {
+    if (this.game.isSoloMode() && this.game.gameOptions.soloUnlimitedGenerations) {
+      orOptions.options.push(this.endSoloGameOption());
+    }
+  }
+
+  private endSoloGameOption(): PlayerInput {
+    const option = new SelectOption('End the game after this generation', 'End game').andThen(() => {
+      this.game.soloEndRequested = true;
+      this.game.log('${0} chose to end the game after this generation', (b) => b.player(this));
+      this.pass();
+      return undefined;
+    });
+    option.warnings = ['soloEndGame'];
+    return option;
+  }
+
   private passOption(): PlayerInput {
     const option = new SelectOption('Pass for this generation', 'Pass').andThen(() => {
       this.pass();
@@ -1540,6 +1558,7 @@ export class Player implements IPlayer {
 
         if (!headStartIsInEffect) {
           orOptions.options.push(this.passOption());
+          this.maybePushEndSoloGameOption(orOptions);
         }
 
         this.setWaitingFor(orOptions, () => game.drainQueue(() => {
@@ -1709,6 +1728,7 @@ export class Player implements IPlayer {
     // Pass. Head Start's actions can't be passed.
     if (!headStartInEffect) {
       action.options.push(this.passOption());
+      this.maybePushEndSoloGameOption(action);
     }
 
     // Sell patents

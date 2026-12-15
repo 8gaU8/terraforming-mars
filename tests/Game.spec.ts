@@ -27,6 +27,7 @@ import {TileType} from '../src/common/TileType';
 import {SelectResource} from '../src/server/inputs/SelectResource';
 import {IAward} from '../src/server/awards/IAward';
 import {SerializedGame} from '../src/server/SerializedGame';
+import {GameOptions} from '@/server/game/GameOptions';
 import {SelectInitialCards} from '../src/server/inputs/SelectInitialCards';
 import {SelectCard} from '../src/server/inputs/SelectCard';
 import {SelectSpace} from '../src/server/inputs/SelectSpace';
@@ -417,70 +418,110 @@ describe('Game', () => {
     expect(game.phase).to.eq(Phase.END);
   });
 
-  it('Unlimited generations solo game continues past the last generation', () => {
-    const player = TestPlayer.BLUE.newPlayer();
-    const game = Game.newInstance('game-solo2', [player], player.id, 'spectatorid', {soloUnlimitedGenerations: true});
-    cast(player.popWaitingFor(), SelectInitialCards);
+  describe('unlimited generations solo game', () => {
+    let player: TestPlayer;
+    let game: Game;
 
-    game.generation = 20;
-    player.plants = 0;
+    function setup(options: Partial<GameOptions> = {}) {
+      player = TestPlayer.BLUE.newPlayer();
+      game = Game.newInstance('game-solo2', [player], player.id, 'spectatorid', {soloUnlimitedGenerations: true, ...options});
+      cast(player.popWaitingFor(), SelectInitialCards);
+      player.plants = 0;
+    }
 
-    forceGenerationEnd(game);
+    function endGameOption() {
+      return cast(player.getActions(), OrOptions).options.find((option) => option.title === 'End the game after this generation');
+    }
 
-    expect(game.phase).to.eq(Phase.RESEARCH);
-    expect(game.generation).to.eq(21);
-  });
+    function terraform() {
+      setTemperature(game, constants.MAX_TEMPERATURE);
+      setOxygenLevel(game, constants.MAX_OXYGEN_LEVEL);
+      maxOutOceans(player);
+      player.plants = 0;
+    }
 
-  it('Unlimited generations solo game ends once Mars is terraformed', () => {
-    const player = TestPlayer.BLUE.newPlayer();
-    const game = Game.newInstance('game-solo2', [player], player.id, 'spectatorid', {soloUnlimitedGenerations: true});
-    cast(player.popWaitingFor(), SelectInitialCards);
+    it('continues past the last generation', () => {
+      setup();
+      game.generation = 20;
 
-    game.generation = 20;
-    setTemperature(game, constants.MAX_TEMPERATURE);
-    setOxygenLevel(game, constants.MAX_OXYGEN_LEVEL);
-    maxOutOceans(player);
-    player.plants = 0;
+      forceGenerationEnd(game);
 
-    forceGenerationEnd(game);
+      expect(game.phase).to.eq(Phase.RESEARCH);
+      expect(game.generation).to.eq(21);
+    });
 
-    expect(game.phase).to.eq(Phase.END);
-    expect(game.isSoloModeWin()).is.true;
-  });
+    it('continues after Mars is terraformed', () => {
+      setup();
+      game.generation = 20;
+      terraform();
 
-  it('Unlimited generations solo game ends before the last generation once Mars is terraformed', () => {
-    const player = TestPlayer.BLUE.newPlayer();
-    const game = Game.newInstance('game-solo2', [player], player.id, 'spectatorid', {soloUnlimitedGenerations: true});
-    cast(player.popWaitingFor(), SelectInitialCards);
+      forceGenerationEnd(game);
 
-    game.generation = 5;
-    setTemperature(game, constants.MAX_TEMPERATURE);
-    setOxygenLevel(game, constants.MAX_OXYGEN_LEVEL);
-    maxOutOceans(player);
-    player.plants = 0;
+      expect(game.phase).to.eq(Phase.RESEARCH);
+    });
 
-    forceGenerationEnd(game);
+    it('continues after TR reaches 63 in TR 63 mode', () => {
+      setup({soloTR: true});
+      player.setTerraformRating(63);
 
-    expect(game.phase).to.eq(Phase.END);
-  });
+      forceGenerationEnd(game);
 
-  it('Unlimited generations solo game in TR 63 mode ends once TR reaches 63', () => {
-    const player = TestPlayer.BLUE.newPlayer();
-    const game = Game.newInstance('game-solo2', [player], player.id, 'spectatorid', {soloTR: true, soloUnlimitedGenerations: true});
-    cast(player.popWaitingFor(), SelectInitialCards);
+      expect(game.phase).to.eq(Phase.RESEARCH);
+    });
 
-    game.generation = 20;
-    player.setTerraformRating(62);
-    player.plants = 0;
+    it('offers the end game option', () => {
+      setup();
 
-    forceGenerationEnd(game);
-    expect(game.phase).to.eq(Phase.RESEARCH);
-    player.popWaitingFor();
+      expect(endGameOption()).is.not.undefined;
+    });
 
-    player.setTerraformRating(63);
-    forceGenerationEnd(game);
-    expect(game.phase).to.eq(Phase.END);
-    expect(game.isSoloModeWin()).is.true;
+    it('does not offer the end game option in a standard solo game', () => {
+      setup({soloUnlimitedGenerations: false});
+
+      expect(endGameOption()).is.undefined;
+    });
+
+    it('ends after the generation in which the player ends the game', () => {
+      setup();
+      game.generation = 20;
+      terraform();
+
+      endGameOption()?.cb();
+      forceGenerationEnd(game);
+
+      expect(game.phase).to.eq(Phase.END);
+      expect(game.isSoloModeWin()).is.true;
+    });
+
+    it('is a loss when the player ends the game before Mars is terraformed', () => {
+      setup();
+
+      endGameOption()?.cb();
+      forceGenerationEnd(game);
+
+      expect(game.phase).to.eq(Phase.END);
+      expect(game.isSoloModeWin()).is.false;
+    });
+
+    it('is a win in TR 63 mode when the player ends the game with TR 63', () => {
+      setup({soloTR: true});
+      player.setTerraformRating(63);
+
+      endGameOption()?.cb();
+      forceGenerationEnd(game);
+
+      expect(game.phase).to.eq(Phase.END);
+      expect(game.isSoloModeWin()).is.true;
+    });
+
+    it('keeps the end request when the game is reloaded', () => {
+      setup();
+      game.soloEndRequested = true;
+
+      const deserialized = Game.deserialize(game.serialize());
+
+      expect(deserialized.soloEndRequested).is.true;
+    });
   });
 
   it('Should not give TR or raise oxygen for final greenery placements', () => {
